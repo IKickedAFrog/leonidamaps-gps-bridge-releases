@@ -1,0 +1,44 @@
+name: Endorse release downloads
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  endorse:
+    if: github.repository == 'IKickedAFrog/leonidamaps-gps-bridge-releases' && github.event.repository.visibility == 'public' && !github.event.repository.fork
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Compare published assets to the reviewed checksums in the tagged source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+(-[A-Za-z0-9]+([.-][A-Za-z0-9]+)*)?$ ]]
+          [[ "$GITHUB_REF" == "refs/tags/$RELEASE_TAG" ]]
+          downloads="$RUNNER_TEMP/bridge-release"
+          mkdir "$downloads"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir "$downloads" \
+            --pattern LeonidaMapsGPS-Linux-x64.tar.gz \
+            --pattern LeonidaMapsGPS-Windows-x64.zip \
+            --pattern LeonidaMapsGPS-source.zip
+          bash release/check-archives.sh "release/$RELEASE_TAG/SHA256SUMS" "$downloads"
+      - name: Sign the release endorsement
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-checksums: release/${{ env.RELEASE_TAG }}/SHA256SUMS
+          predicate-type: https://leonidamaps.net/attestations/gps-bridge-release/v1
+          predicate: '{"releaseTag":"${{ env.RELEASE_TAG }}","basis":"tagged-sha256-manifest"}'
+          create-storage-record: false
