@@ -22,4 +22,4 @@ Both launchers use game title build 1.0.2.1. VODKA gameplay was confirmed on Lin
 
 ## Source and contributions
 
-Each release includes the corresponding GPLv3 source, build instructions, and SHA-256 checksums. The downloadable apps include their component licenses. Repository changes and official releases are maintained by the project. [Report a problem](https://leonidamaps.net/contact/).
+Each release includes the corresponding GPLv3 source, build instructions, and SHA-256 checksums. For a Git checkout, invoke the adapter build with `bash build-adapter` on Linux. The [build guide](release/BUILD.md) lists prerequisites. The downloadable apps include their component licenses. Repository changes and official releases are maintained by the project. [Report a problem](https://leonidamaps.net/contact/).
