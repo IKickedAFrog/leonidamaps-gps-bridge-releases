@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd -- "$(dirname -- "$0")"
+mkdir -p build
+"${CC:-x86_64-w64-mingw32-gcc}" -std=c11 -Wall -Wextra -Werror -O2 -shared -s -Wl,--no-insert-timestamp \
+    -DLEONIDA_STOCK_READER player.c gps_output.c -o build/leonida_gps.dll -lshell32 -luser32
+"${CC:-x86_64-w64-mingw32-gcc}" -std=c11 -Wall -Wextra -Werror -O2 -shared -s -Wl,--no-insert-timestamp \
+    gps_output.c -o build/leonida_gps_output.dll -lshell32
