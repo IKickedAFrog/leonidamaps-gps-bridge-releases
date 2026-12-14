@@ -1,0 +1,76 @@
+Leonida Maps GPS Bridge
+
+Download the Windows x64 or Linux x64 package for the computer where you
+play. Extract the entire archive. Choose the section for your game launcher.
+Both use game title build 1.0.2.1.
+
+LarpCity 1.3.0 — install or update with the bridge
+
+1. Close LarpCity. From the extracted folder, open Leonida Maps GPS Bridge.
+2. Choose Set up LarpCity GPS (GPS sources… for an existing installation).
+   Select the mods folder in the LarpCity installation you actually play.
+   You can identify it by the bin/larp.exe beside that mods folder:
+
+       Larp/
+         bin/larp.exe
+         mods/leonida_gps.dll
+
+   If mods is missing, select the Larp folder containing bin.
+3. Check the destination ends in mods/leonida_gps.dll. Choose Install or
+   Update. Start LarpCity with your usual launcher and load a save.
+4. Click Connect in the bridge. Allow the browser to connect to this device
+   if prompted. Move your character and look for the moving blue dot.
+
+To restore or remove the installed LarpCity mod, close the game and use
+GPS sources… in the bridge.
+
+VODKA 0.7.2 — install or update by copying one file
+
+1. Close VODKA. In the extracted Leonida Maps GPS Bridge folder, open
+   _internal/build and locate leonida_gps.dll.
+2. Open the VODKA installation you actually launch. Look for vodka.exe.
+   Open the mods folder beside it, creating mods if necessary. Copy
+   leonida_gps.dll there. To update, replace the previous copy with VODKA
+   closed. Keep the desktop app in its extracted folder.
+
+       VODKA/
+         vodka.exe
+         mods/leonida_gps.dll
+
+3. Open Leonida Maps GPS Bridge. Use Connect directly for VODKA. The
+   “Set up LarpCity GPS” button is for the other launcher.
+4. Launch VODKA normally and load a save. Allow the map to connect to this
+   device if the browser asks. Move your character to check the blue dot.
+
+VODKA gameplay was confirmed on Linux with Proton. Native Windows VODKA
+gameplay still needs confirmation. To remove the VODKA mod, close the game
+and remove only mods/leonida_gps.dll from that VODKA installation.
+
+Linux/Proton: If the bridge still says “Waiting for GPS-enabled game” or
+“Signal stale” in gameplay, the game container may need access to the
+bridge's GPS folder. Open the bridge once so it creates the folder. Close
+VODKA, open Bash in the folder containing vodka-launcher and run:
+
+    gps_dir="$HOME/.leonidamaps-gps"
+    export LEONIDA_BRIDGE_DIR="Z:${gps_dir//\//\\}"
+    export PRESSURE_VESSEL_FILESYSTEMS_RW="$gps_dir${PRESSURE_VESSEL_FILESYSTEMS_RW:+:$PRESSURE_VESSEL_FILESYSTEMS_RW}"
+    ./vodka-launcher
+
+For help, click Copy diagnostics in the bridge and paste the report into a
+message to contact@leonidamaps.net. It contains versions, mod fingerprints
+and connection status. Your positions, local paths and pairing details stay
+private.
+
+Drive on the map
+
+Open Directions, choose My game position for A, and pick a destination.
+Driving mode tilts the map and shows your next maneuver, arrival time, and
+vehicle speed. Drag to look around and click the target to follow again.
+
+Mission objectives appear in pink when the game supplies a supported route.
+To follow them automatically, enable Map settings > Driving directions >
+Automatically route to mission objectives. If an older setup only shows
+manual waypoints, update the mod using the section for your launcher.
+
+Downloads and matching source: https://github.com/IKickedAFrog/leonidamaps-gps-bridge-releases/releases
+The bridge and adapter are licensed under GNU GPL version 3. See licenses.
